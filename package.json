@@ -1,0 +1,18 @@
+{
+  "name": "blog-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backend": "cd backend && mvn spring-boot:run",
+    "frontend": "cd frontend && npm start",
+    "prestart": "bash setup.sh",
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "seed": "echo 'Database is automatically seeded via data.sql and schema.sql'",
+    "test": "cd backend && mvn test -Dtest=com.blogplatform.backend.controller.task1.PostControllerTest; cd .. && cp backend/target/surefire-reports/TEST-com.blogplatform.backend.controller.task1.PostControllerTest.xml output/test-results.xml"
+  },
+  "dependencies": {
+    "concurrently": "7.6.0"
+  }
+}
+
